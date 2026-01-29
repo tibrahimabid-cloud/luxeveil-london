@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <title>{{ product.name }} | Luxeveil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Playfair Display', serif; text-align: center; padding: 50px; background-color: #f9f9f9; }
+        .detail-img { width: 100%; max-width: 500px; border-radius: 15px; border: 1px solid #D4AF37; margin-bottom: 20px; }
+        .price { font-size: 24px; color: #D4AF37; font-weight: bold; }
+        .buy-btn { background: #1A1A1A; color: #D4AF37; padding: 15px 40px; text-decoration: none; border: 1px solid #D4AF37; display: inline-block; margin-top: 20px; border-radius: 5px; }
+        .buy-btn:hover { background: #D4AF37; color: #1A1A1A; }
+        .thumb-img { width: 80px; height: 80px; object-fit: cover; cursor: pointer; border: 1px solid #ddd; border-radius: 5px; transition: 0.3s; }
+        .thumb-img:hover { border-color: #D4AF37; }
+    </style>
+</head>
+<body>
+
+    <div class="container" style="max-width: 800px; margin: 0 auto;">
+        <img src="{{ product.image_url }}" id="mainImg" class="detail-img">
+
+        <div class="d-flex justify-content-center gap-2" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 30px;">
+            <img src="{{ product.image_url }}" class="thumb-img" onclick="changeImg(this.src)">
+            {% for extra_img in product.images %}
+            <img src="{{ extra_img.image_url }}" class="thumb-img" onclick="changeImg(this.src)">
+            {% endfor %}
+        </div>
+
+        <h1>{{ product.name }}</h1>
+        <p class="price">৳{{ product.price }}</p>
+        <p style="color: #666; line-height: 1.6;">{{ product.description }}</p>
+        
+        <a href="/add_to_cart/{{ product.id }}" class="buy-btn">ADD TO BAG</a>
+    </div>
+
+    <script>
+    function changeImg(src) {
+        document.getElementById('mainImg').src = src;
+    }
+    </script>
+
+</body>
+</html>

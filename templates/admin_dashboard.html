@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxeveil Command Center | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --lv-gold: #D4AF37;
+            --lv-dark: #1A1A1A;
+            --lv-sidebar: #111111;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--lv-dark);
+            margin: 0;
+            display: flex;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Playfair Display', serif; /* Elegant Serif Font [cite: 2026-01-24] */
+        }
+
+        /* সাইডবার ডিজাইন [cite: 2026-01-24] */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: var(--lv-sidebar);
+            color: white;
+            position: fixed;
+            padding: 30px 20px;
+            border-right: 2px solid var(--lv-gold);
+        }
+
+        .sidebar .brand-name {
+            color: var(--lv-gold);
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #aaa;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            display: block;
+            text-decoration: none;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--lv-gold);
+            padding-left: 10px;
+        }
+
+        /* মেইন কন্টেন্ট এলাকা */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: calc(100% - 260px);
+        }
+
+        /* অ্যানালিটিক্স কার্ড [cite: 2026-01-24] */
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--lv-gold);
+        }
+
+        /* প্রোডাক্ট গ্যালারি টেবিল [cite: 2026-01-24] */
+        .table-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-gold {
+            background: var(--lv-gold);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+
+        .product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--lv-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand-name">LUXEVEIL</div>
+        <a href="#analytics" class="nav-link active">Dashboard</a>
+        <a href="#upload" class="nav-link">Quick Upload</a>
+        <a href="#inventory" class="nav-link">Inventory</a>
+        <a href="#orders" class="nav-link">Order Tracking</a>
+        <hr style="border-color: #333;">
+        <a href="/logout" class="nav-link" style="color: #ff4d4d;">Logout</a>
+    </div>
+
+    <div class="main-content">
+        
+        <section id="analytics" class="mb-5">
+            <h2 class="mb-4">Performance Overview</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h6>Total Products</h6>
+                        <h3>{{ products|length }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h6>Pending Orders</h6>
+                        <h3>{{ orders|selectattr('status', 'equalto', 'Pending')|list|length }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h6>Total Revenue</h6>
+                        <h3>৳{{ orders|selectattr('status', 'equalto', 'Complete')|sum(attribute='total_price') }}</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="upload" class="mb-5">
+
+            <div class="card mb-4" style="background: #1a1a1a; border: 1.5px solid #D4AF37; border-radius: 12px; overflow: hidden;">
+    <div class="card-header" style="background: #D4AF37; color: #1a1a1a; font-weight: bold; font-family: 'Playfair Display', serif;">
+        <h5 class="mb-0">রাজকীয় হিরো সেকশন পরিবর্তন করুন</h5>
+    </div>
+    <div class="card-body p-4">
+        <form action="/update_hero" method="POST" enctype="multipart/form-data">
+            <div class="row">
+                
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <label class="text-white small mb-1">ব্যাকগ্রাউন্ড ছবি সিলেক্ট করুন [cite: 2026-01-21]</label>
+                    <input type="file" name="hero_image" class="form-control bg-light">
+                </div>
+                <div class="col-md-4 text-end">
+                    <button type="submit" class="btn w-100" style="background: #D4AF37; color: #1a1a1a; font-weight: bold; margin-top: 25px;">
+                        UPDATE HERO
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+            <div class="stat-card" style="background: var(--lv-dark); color: white;">
+                <h3 class="mb-4" style="color: var(--lv-gold);">নতুন রাজকীয় কালেকশন আপলোড করুন</h3>
+                <form action="/add_product" method="POST" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="name" class="form-control" placeholder="Product Name" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <input type="number" name="price" class="form-control" placeholder="Price (৳)" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <input type="number" name="discount" class="form-control" placeholder="Discount (%)">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <textarea name="description" class="form-control" placeholder="Product Description" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-secondary">কম্পিউটার থেকে ছবি সিলেক্ট করুন [cite: 2026-01-21]</label>
+                            <input type="file" name="product_images" class="form-control" multiple>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small text-secondary">Status</label>
+                            <select name="status" class="form-control">
+                                <option value="Available">Available</option>
+                                <option value="Promotion">Promotion</option>
+                                <option value="Sold">Sold Out</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100">UPLOAD TO LUXEVEIL</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="inventory" class="mb-5">
+            <div class="table-container">
+                <h3 class="mb-4">Inventory Control</h3>
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products %}
+                        <tr>
+                            <td><img src="{{ p.image_url }}" class="product-img"></td>
+                            <td>{{ p.name }}</td>
+                            <td>৳{{ p.price }}</td>
+                            <td><span class="badge {% if p.status == 'Sold' %}bg-danger{% else %}bg-success{% endif %}">{{ p.status }}</span></td>
+                            <td>
+    <a href="{{ url_for('delete_product', id=p.id) }}" 
+       class="btn btn-danger" 
+       onclick="return confirm('আপনি কি এই পণ্যটি মুছে ফেলতে নিশ্চিত?')">
+       Delete
+    </a> 
+    <a href="/toggle_product_status/{{ p.id }}" class="btn btn-sm btn-outline-warning">Sold/Available</a>
+</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="orders">
+            <div class="table-container">
+                <h3 class="mb-4">Order List & Tracking</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for o in orders %}
+                        <tr>
+                            <td>
+                                <strong>{{ o.customer_name }}</strong><br>
+                                <small>{{ o.phone }} | {{ o.address }}</small>
+                            </td>
+                            <td>৳{{ o.total_price }}</td>
+                            <td>{{ o.status }}</td>
+                            <td>
+                                <a href="/update_order_status/{{ o.id }}/Complete" class="btn btn-sm btn-success">Complete</a>
+                                <a href="/update_order_status/{{ o.id }}/Pending" class="btn btn-sm btn-warning">Pending</a>
+                                <a href="/delete_order/{{ o.id }}" class="btn btn-sm btn-danger">Remove</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

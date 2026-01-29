@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>নতুন পণ্য যোগ করুন - Luxeveil</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-card { max-width: 500px; margin: 50px auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: white; }
+        .btn-submit { background-color: #4b0082; color: white; border: none; }
+        .btn-submit:hover { background-color: #3a0066; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <h2 class="text-center mb-4" style="color: #4b0082;">নতুন পণ্য যোগ করুন</h2>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">পণ্যের নাম</label>
+                    <input type="text" name="name" class="form-control" placeholder="যেমন: Silk Scarf" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">দাম (৳)</label>
+                    <input type="number" name="price" class="form-control" placeholder="যেমন: 4500" required>
+                </div>
+                <div class="mb-3">
+                    <div class="mb-3">
+    <label class="form-label font-weight-bold">পণ্যের ছবি আপলোড করুন</label>
+    <input type="file" name="image_file" class="form-control" accept="image/*" required>
+</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">পণ্যের বিবরণ</label>
+                    <textarea name="description" class="form-control" rows="3" placeholder="পণ্যের সংক্ষিপ্ত বর্ণনা দিন"></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit w-100 py-2">ওয়েবসাইটে আপলোড করুন</button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="/admin" class="text-muted text-decoration-none">← ড্যাশবোর্ডে ফিরে যান</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
